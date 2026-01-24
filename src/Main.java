@@ -1,9 +1,10 @@
 import java.util.Scanner;
 
 public class Main {
+    static Scanner scanner = new Scanner(System.in);
+
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
 
         /* ENHANCED SWITCH
         double num1;
@@ -70,7 +71,8 @@ public class Main {
 
          */
 
-        // OVERLOADED METHODS
+        /*
+        // METHOD OVERLOADING
         String ordinary = makePizza();
         String pepperoni = makePizza("Pepperoni");
         String cheese = makePizza("Cheese", "Pepperoni");
@@ -90,4 +92,83 @@ public class Main {
         return "You have made a " + toppings + " " + name + " pizza!";
     }
 
+     */
+
+        // SIMPLE BANKING PROGRAM IN JAVA
+        // DECLARE VARIABLES
+        double balance = 1_000;
+//        double amount = 0;
+        boolean isRunning = true;
+        int userChoice;
+
+        while (isRunning) {
+            // DISPLAY MENU
+            System.out.println("********************************");
+            System.out.println("Welcome to online Banking!");
+            System.out.println("********************************");
+            System.out.println("press 1 - Inquire");
+            System.out.println("press 2 - Deposit");
+            System.out.println("press 3 - Withdraw");
+            System.out.println("press 4 - Exit");
+            System.out.println("********************************");
+
+            System.out.print("Enter your choice (1-4): ");
+            userChoice = scanner.nextInt();
+
+            if (userChoice == 2 || userChoice == 3) {
+                System.out.print("Enter the amount: ");
+            }
+
+            switch (userChoice) {
+                case 1 -> showBalance(balance);
+                case 2 -> balance = deposit(balance);
+                case 3 -> balance = withdraw(balance);
+                case 4 -> isRunning = exit();
+                default -> System.out.println("Invalid Option");
+            }
+        }
+
+        scanner.close();
+    }
+
+    static void showBalance(double balance) {
+        System.out.printf("Balance: $%.2f\n", balance);
+    }
+
+    static double deposit(double balance) {
+        double amount = scanner.nextDouble();
+
+        if (amount > 0) {
+            balance += amount;
+        } else {
+            System.out.println("Invalid amount!");
+        }
+        System.out.printf("Balance: $%.2f\n", balance);
+        return balance;
+    }
+
+    static double withdraw(double balance) {
+        double amount = scanner.nextDouble();
+
+        if (balance >= amount) {
+            System.out.println("You withdraw: " + amount);
+            balance -= amount;
+            System.out.printf("Balance: $%.2f\n", balance);
+        }
+        else if (amount < 0) {
+            System.out.println("Invalid amount!");
+            System.out.printf("Balance: $%.2f\n", balance);
+        }
+        else {
+            System.out.println("Sorry, you don't have enough balance!");
+            System.out.printf("Balance: $%.2f\n", balance);
+        }
+        return  balance;
+    }
+
+    static boolean exit() {
+        System.out.println("Thank you for banking with us!");
+        System.out.println("Goodbye!");
+        return false;
+    }
 }
